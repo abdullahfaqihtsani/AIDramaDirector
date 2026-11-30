@@ -85,8 +85,9 @@
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1">Model Engine</label>
           <select id="selectModel" class="w-full px-3.5 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-sm text-white focus:outline-none focus:border-violet-500">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat & Akurat - Rekomendasi)</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro (Plot & Detail Visual Lebih Dalam)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat, Hemat Kuota & Stabil)</option>
+            <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Terbaru — Plot & Detail Visual Mendalam)</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview (Generasi 3 Cepat)</option>
           </select>
         </div>
       </div>
@@ -257,9 +258,15 @@
 
   <script>
     // ==========================================
-    // 1. STATE & API MODAL
+    // 1. STATE & API MODAL (WITH MODEL MIGRATION)
     // ==========================================
     let currentDramaData = null;
+
+    const DEPRECATED_MODELS = {
+      'gemini-2.5-pro': 'gemini-3.1-pro-preview',
+      'gemini-1.5-pro': 'gemini-3.1-pro-preview',
+      'gemini-1.5-flash': 'gemini-2.5-flash'
+    };
 
     const TROPE_PRESETS = {
       ceo: "Seorang pewaris konglomerat muda bernama Bima sengaja menyamar menjadi kurir paket berjaket lusuh untuk menguji ketulusan tunangannya, Clara. Di pesta ulang tahun mewah, Clara dan ibunya mempermalukan Bima di depan tamu VIP dan membatalkan pertunangan, tanpa tahu Bima baru saja mengakuisisi perusahaan keluarga mereka.",
@@ -267,7 +274,17 @@
       doctor: "Arga, seorang pemuda yang dianggap bodoh dan diusir dari keluarga besarnya, diam-diam adalah murid tunggal Tabib Dewa. Ketika putri tunggal gubernur jatuh sakit kritis dan tak ada dokter yang sanggup menyembuhkan, hanya jarum perak Arga yang bisa menyelamatkannya."
     };
 
+    function getActiveModel() {
+      let savedModel = localStorage.getItem('dracin_director_model') || 'gemini-2.5-flash';
+      if (DEPRECATED_MODELS[savedModel]) {
+        savedModel = DEPRECATED_MODELS[savedModel];
+        localStorage.setItem('dracin_director_model', savedModel);
+      }
+      return savedModel;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      getActiveModel(); // Jalankan migrasi otomatis jika tersimpan model lama
       updateApiStatusUI();
     });
 
@@ -278,7 +295,7 @@
     function toggleApiModal() {
       const modal = document.getElementById('apiModal');
       document.getElementById('inputApiKey').value = localStorage.getItem('dracin_director_key') || '';
-      document.getElementById('selectModel').value = localStorage.getItem('dracin_director_model') || 'gemini-2.5-flash';
+      document.getElementById('selectModel').value = getActiveModel();
       modal.classList.toggle('hidden');
       modal.classList.toggle('flex');
     }
@@ -298,11 +315,12 @@
 
     function updateApiStatusUI() {
       const key = localStorage.getItem('dracin_director_key');
+      const model = getActiveModel();
       const dot = document.getElementById('apiStatusDot');
       const text = document.getElementById('apiStatusText');
       if (key && key.length > 10) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-        text.textContent = 'API Key Aktif';
+        text.textContent = `Aktif (${model.replace('-preview', '')})`;
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-rose-500';
         text.textContent = 'Set Gemini API Key';
@@ -314,7 +332,7 @@
     // ==========================================
     async function generateDramaBlueprint() {
       const apiKey = localStorage.getItem('dracin_director_key');
-      const model = localStorage.getItem('dracin_director_model') || 'gemini-2.5-flash';
+      const model = getActiveModel();
       const idea = document.getElementById('inputIdea').value.trim();
       const visualStyle = document.getElementById('selectVisualStyle').value;
       const sceneCount = parseInt(document.getElementById('selectSceneCount').value, 10);
@@ -412,7 +430,7 @@ Nuansa Dialog: ${dialogueTone}`;
 
       } catch (err) {
         console.error(err);
-        showError(`Gagal menghasilkan blueprint: ${err.message}`);
+        showError(`Gagal menghasilkan blueprint (${model}): ${err.message}`);
       } finally {
         setLoading(false);
       }
