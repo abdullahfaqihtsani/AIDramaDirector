@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DracinDirector AI — From Idea to 9:16 Drama Production</title>
+  <title>DracinStudio AI — All-in-One Zero-to-Video Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -34,37 +35,58 @@
     ::-webkit-scrollbar-track { background: #09090b; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
-    .glow-violet { box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.28); }
+    .glow-violet { box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.3); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-violet-500/30 selection:text-violet-200">
 
-  <!-- TOP NAVBAR -->
+  <!-- UNIFIED TOP NAVBAR WITH TAB SWITCHER -->
   <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-bgBase/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/25">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/25 shrink-0">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125m0 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m1.5-3.75C5.496 8.25 6 7.746 6 7.125v-1.5M4.875 8.25C5.496 8.25 6 8.754 6 9.375v1.5m0-5.25v5.25m0-5.25C6 5.004 6.504 4.5 7.125 4.5h9.75c.621 0 1.125.504 1.125 1.125m1.125 2.625h1.5m-1.5 0A1.125 1.125 0 0118 7.125v-1.5m1.125 2.625c-.621 0-1.125.504-1.125 1.125v1.5m2.625-2.625c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125M18 5.625v5.25M7.125 12h9.75m-9.75 0A1.125 1.125 0 016 10.875M7.125 12C6.504 12 6 12.504 6 13.125m0-2.25C6 11.496 5.496 12 4.875 12M18 10.875c0 .621-.504 1.125-1.125 1.125M18 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m-12 5.25v-5.25m0 5.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125m-12 0v-1.5c0-.621-.504-1.125-1.125-1.125M18 18.375v-5.25m0 5.25v-1.5c0-.621.504-1.125 1.125-1.125M18 13.125v1.5c0 .621.504 1.125 1.125 1.125M18 13.125c0-.621.504-1.125 1.125-1.125M6 13.125v1.5c0 .621-.504 1.125-1.125 1.125M6 13.125C6 12.504 5.496 12 4.875 12m-1.5 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M19.125 12h1.5m0 0c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h1.5m14.25 0h1.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">DracinDirector <span class="text-violet-400">AI</span></h1>
-            <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">Zero-to-Video Engine</span>
+            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">DracinStudio <span class="text-violet-400">AI</span></h1>
+            <span class="hidden md:inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">All-in-One Studio</span>
           </div>
-          <p class="text-xs text-zinc-400 hidden sm:block">Story Generator • Character Lock • 9:16 Video Prompts</p>
+          <p class="text-[11px] text-zinc-400 hidden sm:block">Zero-to-Video Short Drama Suite (9:16)</p>
         </div>
       </div>
 
-      <button onclick="toggleApiModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-800 bg-bgCard hover:border-violet-500/50 transition">
-        <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
-        <span id="apiStatusText">Set Gemini API Key</span>
-      </button>
+      <!-- Center Tab Navigation -->
+      <nav class="flex items-center p-1 rounded-xl bg-bgCard border border-zinc-800/90">
+        <button id="tabBtn_director" onclick="switchTab('director')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 bg-violet-600 text-white shadow-sm">
+          <span class="w-4 h-4 rounded bg-black/25 font-mono text-[10px] flex items-center justify-center">1</span>
+          <span>AI Drama Director</span>
+        </button>
+        <button id="tabBtn_assembler" onclick="switchTab('assembler')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 text-zinc-400 hover:text-white">
+          <span class="w-4 h-4 rounded bg-zinc-800 font-mono text-[10px] flex items-center justify-center">2</span>
+          <span>Auto-Assembler MP4</span>
+          <span id="navSceneBadge" class="hidden text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-violet-500/20 text-violet-300">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Status & API Key -->
+      <div class="flex items-center gap-2">
+        <span id="webcodecsBadge" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-bgCard border border-zinc-800 text-zinc-400">
+          GPU Check...
+        </span>
+        <button onclick="toggleApiModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-800 bg-bgCard hover:border-violet-500/50 transition">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span id="apiStatusText">Set Gemini API Key</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- API KEY MODAL -->
+  <!-- GEMINI API KEY MODAL -->
   <div id="apiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="w-full max-w-md rounded-2xl bg-bgCard border border-zinc-800 p-6 shadow-2xl glow-violet">
       <div class="flex items-center justify-between mb-4">
@@ -75,7 +97,7 @@
         <button onclick="toggleApiModal()" class="text-zinc-400 hover:text-white text-sm">✕</button>
       </div>
       <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
-        API Key disimpan di <code class="text-violet-300">localStorage</code> browser Anda dan hanya dipakai untuk komunikasi langsung ke Google Gemini API.
+        API Key disimpan secara lokal di <code class="text-violet-300">localStorage</code> browser Anda dan hanya dipakai untuk komunikasi langsung ke Google Gemini API.
       </p>
       <div class="space-y-3">
         <div>
@@ -98,8 +120,10 @@
     </div>
   </div>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: AI DRAMA DIRECTOR & CHARACTER LOCK                            -->
+  <!-- ===================================================================== -->
+  <div id="view_director" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
     <!-- LEFT PANEL: STORY SEED & DIRECTOR SETTINGS (5 COLS) -->
     <section class="lg:col-span-5 space-y-5">
@@ -132,7 +156,7 @@
 
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1">Tulis Ide Cerita Singkat Anda</label>
-          <textarea id="inputIdea" rows="4" placeholder="Contoh: Seorang pria muda yang menyamar jadi petugas kebersihan di hotel mewah dihina oleh mantan tunangannya dan pacar barunya. Padahal malam itu ia akan diumumkan sebagai pemilik baru grup hotel tersebut..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-violet-500 leading-relaxed"></textarea>
+          <textarea id="dir_inputIdea" rows="4" placeholder="Contoh: Seorang pria muda yang menyamar jadi petugas kebersihan di hotel mewah dihina oleh mantan tunangannya dan pacar barunya. Padahal malam itu ia akan diumumkan sebagai pemilik baru grup hotel tersebut..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-violet-500 leading-relaxed"></textarea>
         </div>
       </div>
 
@@ -145,7 +169,7 @@
 
         <div>
           <label class="block text-xs font-medium text-zinc-400 mb-1">Gaya Visual Video AI (Untuk Google Flow / Veo)</label>
-          <select id="selectVisualStyle" class="w-full px-3.5 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+          <select id="dir_selectVisualStyle" class="w-full px-3.5 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
             <option value="Photorealistic live-action modern Asian drama, shot on ARRI Alexa, dramatic luxury warm and moody lighting, shallow depth of field, 8k cinematic film grain">Live-Action Modern Realistis (Ala DramaBox / ReelShort)</option>
             <option value="3D semi-realistic Korean webtoon and Chinese donghua animation style, detailed expressive eyes, dramatic rim lighting, Unreal Engine 5 cinematic render">3D Semi-Realistis Webtoon / Donghua</option>
             <option value="Epic historical Chinese Wuxia palace drama, intricate silk hanfu costumes, misty lantern-lit courtyard, dramatic volumetric lighting, 8k film">Kolosal / Kerajaan Klasik (Wuxia Hanfu)</option>
@@ -156,7 +180,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-zinc-400 mb-1">Jumlah Adegan (Klip 6 Detik)</label>
-            <select id="selectSceneCount" class="w-full px-3 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+            <select id="dir_selectSceneCount" class="w-full px-3 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
               <option value="6">6 Adegan (~36 Detik - Padat)</option>
               <option value="8" selected>8 Adegan (~48 Detik - Ideal FYP)</option>
               <option value="10">10 Adegan (~60 Detik - Full Konflik)</option>
@@ -165,7 +189,7 @@
 
           <div>
             <label class="block text-xs font-medium text-zinc-400 mb-1">Nuansa Dialog</label>
-            <select id="selectDialogueTone" class="w-full px-3 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+            <select id="dir_selectDialogueTone" class="w-full px-3 py-2.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
               <option value="Emosional, menusuk hati, penuh ketegangan sinetron/dracin">Emosional & Menusuk</option>
               <option value="Dingin, berwibawa, dan membalas penghinaan dengan elegan">Dingin & Berwibawa</option>
               <option value="Sarkas, cepat, dan penuh kejutan plot twist">Sarkas & Plot Twist</option>
@@ -173,20 +197,20 @@
           </div>
         </div>
 
-        <button id="btnGenerate" onclick="generateDramaBlueprint()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <button id="dir_btnGenerate" onclick="generateDramaBlueprint()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
           </svg>
-          <span id="btnGenerateText">Generate Character Lock & Storyboard</span>
+          <span id="dir_btnGenerateText">Generate Character Lock & Storyboard</span>
         </button>
 
-        <div id="errorBox" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 leading-relaxed"></div>
+        <div id="dir_errorBox" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 leading-relaxed"></div>
       </div>
 
       <!-- WORKFLOW GUIDE BOX -->
       <div class="rounded-2xl bg-bgCard/60 border border-zinc-800/70 p-4 text-xs text-zinc-400 space-y-1.5">
-        <p class="font-semibold text-zinc-200">💡 Tips Konsistensi Wajah di Google Flow:</p>
-        <p class="leading-relaxed">Gunakan prompt di kartu <span class="text-violet-300 font-medium">Character Bible</span> terlebih dahulu untuk membuat foto potret tiap tokoh, lalu unggah foto tersebut sebagai <span class="text-zinc-200">Ingredients / Reference Image</span> saat merender prompt tiap adegan.</p>
+        <p class="font-semibold text-zinc-200">🔄 Alur Kerja Terpadu:</p>
+        <p class="leading-relaxed">1. Generate naskah & prompt di tab ini → 2. Export <code class="text-violet-300">drama_master.json</code> untuk dijalankan di ekstensi Chrome Google Flow → 3. Buka <strong>Tab 2 (Auto-Assembler MP4)</strong> untuk menggabungkan klip video hasil render menjadi MP4 siap unggah.</p>
       </div>
     </section>
 
@@ -194,7 +218,7 @@
     <section class="lg:col-span-7 flex flex-col">
 
       <!-- EMPTY STATE -->
-      <div id="emptyState" class="flex-1 rounded-2xl bg-bgCard border border-zinc-800/90 p-8 flex flex-col items-center justify-center text-center min-h-[460px]">
+      <div id="dir_emptyState" class="flex-1 rounded-2xl bg-bgCard border border-zinc-800/90 p-8 flex flex-col items-center justify-center text-center min-h-[460px]">
         <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-4">
           <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
@@ -202,27 +226,28 @@
         </div>
         <h3 class="text-base font-bold text-white mb-1">Sutradara AI Siap Bekerja</h3>
         <p class="text-xs text-zinc-400 max-w-md leading-relaxed">
-          Pilih salah satu <span class="text-violet-300 font-medium">Template Trope Viral</span> atau tulis premis cerita Anda sendiri di panel kiri. Sistem akan mengunci profil wajah tokoh dan menyusun prompt video 9:16 untuk setiap adegan.
+          Pilih salah satu <span class="text-violet-300 font-medium">Template Trope Viral</span> atau tulis premis cerita Anda sendiri di panel kiri. Hasilnya otomatis tersinkronisasi ke Tab Auto-Assembler MP4.
         </p>
       </div>
 
       <!-- RESULT WORKSPACE -->
-      <div id="resultWorkspace" class="hidden space-y-6">
+      <div id="dir_resultWorkspace" class="hidden space-y-6">
 
-        <!-- TOP HEADER & EXPORT BAR -->
+        <!-- TOP HEADER & SYNC/EXPORT BAR -->
         <div class="rounded-2xl bg-bgCard border border-zinc-800/90 p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span id="resHookBanner" class="text-[11px] font-mono uppercase text-violet-400">EPISODE 1 • HOOK BANNER</span>
-            <h2 id="resEpisodeTitle" class="text-base font-bold text-white">Judul Episode Drama</h2>
+            <span id="dir_resHookBanner" class="text-[11px] font-mono uppercase text-violet-400">EPISODE 1 • HOOK BANNER</span>
+            <h2 id="dir_resEpisodeTitle" class="text-base font-bold text-white">Judul Episode Drama</h2>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button onclick="copyAllVideoPrompts(this)" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-              <span>Copy Semua Prompt Video</span>
+              <span>Copy Prompt</span>
             </button>
-            <button onclick="exportMasterJson()" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white flex items-center gap-1.5 shadow-md shadow-violet-600/20 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              Export drama_master.json
+            <button onclick="exportMasterJson()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-violet-300 border border-violet-500/30 flex items-center gap-1.5 transition" title="Untuk ekstensi Chrome Google Flow">
+              <span>⬇ JSON</span>
+            </button>
+            <button onclick="switchTab('assembler')" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-bold text-white flex items-center gap-1.5 shadow-md shadow-violet-600/20 transition">
+              <span>Lanjut ke Tab 2 (Video) →</span>
             </button>
           </div>
         </div>
@@ -234,9 +259,9 @@
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               Locked Character Bible (Kunci Konsistensi Wajah & Kostum)
             </h3>
-            <span id="charCountBadge" class="text-xs font-mono text-zinc-500">0 Tokoh</span>
+            <span id="dir_charCountBadge" class="text-xs font-mono text-zinc-500">0 Tokoh</span>
           </div>
-          <div id="characterBibleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <div id="dir_characterBibleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
         <!-- SECTION B: SCENE-BY-SCENE STORYBOARD -->
@@ -246,21 +271,278 @@
               <span class="w-2 h-2 rounded-full bg-violet-400"></span>
               Storyboard Adegan, Dialog & Prompt Video 9:16
             </h3>
-            <span id="sceneCountBadge" class="text-xs font-mono text-violet-400">0 Adegan</span>
+            <span id="dir_sceneCountBadge" class="text-xs font-mono text-violet-400">0 Adegan</span>
           </div>
-          <div id="scenesContainer" class="space-y-4"></div>
+          <div id="dir_scenesContainer" class="space-y-4"></div>
         </div>
 
       </div>
     </section>
 
-  </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTO-ASSEMBLER MP4 (CLIP STITCH, DUBBING & WEBCODECS EXPORT)  -->
+  <!-- ===================================================================== -->
+  <div id="view_assembler" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- COLUMN 1: ASSETS & RENDER CONFIG (4 COLS) -->
+    <section class="lg:col-span-4 space-y-5">
+
+      <!-- 1. UPLOAD JSON & VIDEO CLIPS -->
+      <div class="rounded-2xl bg-bgCard border border-zinc-800/90 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-violet-500/20 text-violet-300 text-xs flex items-center justify-center font-mono">1</span>
+            Sumber Proyek & Klip Video
+          </h2>
+          <button onclick="loadDemoProject()" class="text-[11px] font-medium text-violet-400 hover:text-violet-300 underline underline-offset-2">
+            ⚡ Demo 3 Adegan
+          </button>
+        </div>
+
+        <!-- Active Project / Optional JSON Upload -->
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Proyek Aktif / Import <code class="text-violet-300">drama_master.json</code></label>
+          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-bgInput border border-dashed border-zinc-700 hover:border-violet-500 cursor-pointer transition">
+            <span id="asm_jsonFileName" class="text-xs text-zinc-300 truncate">Belum ada proyek (Buat di Tab 1 atau Import)</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-zinc-800 text-violet-300 shrink-0">Import</span>
+            <input type="file" accept=".json,application/json" class="hidden" onchange="handleJsonUpload(this.files[0])" />
+          </label>
+        </div>
+
+        <!-- Batch Upload Scene MP4s -->
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Kumpulan Klip Video (<code class="text-violet-300">scene_01.mp4</code>, dst.)</label>
+          <label id="asm_videoDropZone" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-zinc-800 hover:border-violet-500/60 rounded-xl bg-bgInput/50 cursor-pointer transition text-center px-4">
+            <svg class="w-6 h-6 mb-1.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            <p class="text-xs font-medium text-zinc-300">Klik atau tarik banyak file <span class="text-violet-400">.mp4</span> sekaligus</p>
+            <p id="asm_videoBatchStatus" class="text-[11px] text-zinc-500 mt-0.5">Otomatis dipasangkan ke nomor adegan</p>
+            <input type="file" accept="video/*" multiple class="hidden" onchange="handleBatchVideos(this.files)" />
+          </label>
+        </div>
+
+        <!-- Audio / BGM Options -->
+        <div class="pt-1 border-t border-zinc-800/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-zinc-300">Musik Latar (BGM Dramatis)</label>
+            <select id="asm_selectBgmMode" onchange="handleBgmModeChange()" class="px-2.5 py-1 rounded-lg bg-bgInput border border-zinc-800 text-[11px] text-white focus:outline-none focus:border-violet-500">
+              <option value="synth">Built-in Tension Pad (Otomatis)</option>
+              <option value="custom">Upload File MP3/WAV Sendiri</option>
+              <option value="none">Tanpa Musik Latar</option>
+            </select>
+          </div>
+
+          <div id="asm_customBgmBox" class="hidden">
+            <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-bgInput border border-zinc-800 hover:border-violet-500 cursor-pointer text-xs">
+              <span id="asm_bgmFileName" class="text-zinc-400 truncate">Pilih file BGM (.mp3 / .wav)...</span>
+              <span class="text-[11px] text-violet-400 font-medium">Upload</span>
+              <input type="file" accept="audio/*" class="hidden" onchange="handleCustomBgmUpload(this.files[0])" />
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] text-zinc-400">Volume BGM</span>
+            <input id="asm_rangeBgmVol" type="range" min="0" max="0.5" step="0.02" value="0.16" class="w-32 accent-violet-500" />
+            <span id="asm_lblBgmVol" class="text-[11px] font-mono text-zinc-400 w-9 text-right">16%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. VISUAL OVERLAY & EXPORT SETTINGS -->
+      <div class="rounded-2xl bg-bgCard border border-zinc-800/90 p-5 space-y-4">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-md bg-violet-500/20 text-violet-300 text-xs flex items-center justify-center font-mono">2</span>
+          Desain Layar 9:16 & Resolusi MP4
+        </h2>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Teks Banner Judul Atas</label>
+          <input id="asm_inputBannerText" type="text" value="EPISODE 1 • PENYAMARAN SANG CEO" oninput="renderPreviewFrame()" class="w-full px-3 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs font-bold text-white uppercase focus:outline-none focus:border-violet-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Gaya Banner</label>
+            <select id="asm_selectBannerStyle" onchange="renderPreviewFrame()" class="w-full px-2.5 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+              <option value="yellow_viral">Kuning Viral Box</option>
+              <option value="violet_glow">Ungu Neon Cinema</option>
+              <option value="clean_white">Putih Clean</option>
+              <option value="none">Tanpa Banner</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Gaya Subtitle</label>
+            <select id="asm_selectSubStyle" onchange="renderPreviewFrame()" class="w-full px-2.5 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+              <option value="tiktok_pop">TikTok Pop (Highlight Kuning)</option>
+              <option value="classic_stroke">Putih Bold + Stroke Tebal</option>
+              <option value="dark_pill">Box Hitam Transparan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Resolusi Output</label>
+            <select id="asm_selectResolution" class="w-full px-2.5 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+              <option value="720x1280" selected>720×1280 (HD • Super Cepat)</option>
+              <option value="1080x1920">1080×1920 (Full HD 9:16)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Efek Anti-Crop / Zoom</label>
+            <select id="asm_selectZoomEffect" onchange="renderPreviewFrame()" class="w-full px-2.5 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500">
+              <option value="ken_burns">Subtle Zoom-In (1.0x → 1.06x)</option>
+              <option value="static">Statis Smart Crop 9:16</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional Local Edge-TTS Proxy -->
+        <details class="pt-2 border-t border-zinc-800/80 text-xs">
+          <summary class="cursor-pointer text-zinc-400 hover:text-violet-300 font-medium select-none">
+            ⚙️ Opsional: Server TTS Otomatis (Edge-TTS Proxy)
+          </summary>
+          <div class="mt-2.5 space-y-2">
+            <p class="text-[11px] text-zinc-500 leading-relaxed">
+              Masukkan URL proxy Edge-TTS lokal/Netlify untuk mengisi suara karakter pria & wanita otomatis ke semua adegan:
+            </p>
+            <div class="flex gap-2">
+              <input id="asm_inputTtsEndpoint" type="text" placeholder="http://localhost:5050/tts" class="flex-1 px-2.5 py-1.5 rounded-lg bg-bgInput border border-zinc-800 text-[11px] font-mono text-white focus:outline-none focus:border-violet-500" />
+              <button onclick="fetchAllTtsFromProxy()" class="px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-[11px] font-semibold text-white shrink-0">
+                Fetch TTS
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- COLUMN 2: SCENE TIMELINE & DUBBING STUDIO (5 COLS) -->
+    <section class="lg:col-span-5 flex flex-col space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-md bg-violet-500/20 text-violet-300 text-xs flex items-center justify-center font-mono">3</span>
+          Timeline Adegan & Audio Dialog
+        </h2>
+        <span id="asm_totalTimelineDuration" class="text-xs font-mono text-violet-400">0 Adegan • 0.0s</span>
+      </div>
+
+      <!-- Empty Timeline -->
+      <div id="asm_emptyTimeline" class="flex-1 rounded-2xl bg-bgCard border border-zinc-800/90 p-8 flex flex-col items-center justify-center text-center min-h-[460px]">
+        <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-white mb-1">Timeline Belum Terisi</h3>
+        <p class="text-xs text-zinc-400 max-w-sm leading-relaxed mb-4">
+          Buat naskah terlebih dahulu di <strong>Tab 1 (AI Drama Director)</strong>, upload file <code class="text-violet-300">drama_master.json</code>, atau muat proyek contoh.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="switchTab('director')" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition">
+            ← Ke Tab 1 (Buat Naskah)
+          </button>
+          <button onclick="loadDemoProject()" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white transition">
+            ⚡ Muat Proyek Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Scene Cards List -->
+      <div id="asm_sceneTimelineList" class="hidden space-y-3 max-h-[760px] overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- COLUMN 3: 9:16 LIVE PREVIEW & MP4 EXPORT (3 COLS) -->
+    <section class="lg:col-span-3 space-y-4">
+      <div class="rounded-2xl bg-bgCard border border-zinc-800/90 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-white">Live Preview (9:16)</span>
+          <span id="asm_previewSceneLabel" class="text-[11px] font-mono text-violet-400">Scene #01</span>
+        </div>
+
+        <!-- 9:16 Aspect Ratio Canvas Wrapper -->
+        <div class="relative w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-zinc-800 shadow-xl">
+          <canvas id="asm_previewCanvas" width="720" height="1280" class="w-full h-full object-contain"></canvas>
+        </div>
+
+        <!-- Preview Playback Controls -->
+        <div class="space-y-2 pt-1">
+          <input id="asm_previewScrubber" type="range" min="0" max="100" value="45" oninput="handleScrub(this.value)" class="w-full accent-violet-500 cursor-pointer" />
+          <div class="flex items-center justify-between gap-2">
+            <button id="asm_btnTogglePlay" onclick="togglePreviewPlayback()" class="flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition">
+              <span id="asm_playIcon">▶</span>
+              <span id="asm_playLabel">Play Preview</span>
+            </button>
+            <button onclick="nextPreviewScene()" class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-300 transition" title="Adegan Berikutnya">
+              ⏭
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL MP4 RENDER BOX -->
+      <div class="rounded-2xl bg-bgCard border border-zinc-800/90 p-4 space-y-3 glow-violet">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300">Export Video Final</h3>
+
+        <button id="asm_btnRenderMp4" onclick="renderFullMp4()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-violet-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Render Video MP4 Utuh</span>
+        </button>
+
+        <!-- Render Progress -->
+        <div id="asm_renderProgressBox" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono">
+            <span id="asm_renderStatusText" class="text-violet-300">Menyiapkan encoder...</span>
+            <span id="asm_renderPercentText" class="text-zinc-400">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-zinc-900 overflow-hidden">
+            <div id="asm_renderProgressBar" class="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Render Error -->
+        <div id="asm_renderErrorBox" class="hidden p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-300 leading-relaxed"></div>
+
+        <!-- Download Result Box -->
+        <div id="asm_downloadResultBox" class="hidden pt-2 border-t border-zinc-800 space-y-2.5">
+          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 flex items-center justify-between">
+            <span>✓ Render MP4 Selesai!</span>
+            <span id="asm_finalFileSize" class="font-mono font-bold">0 MB</span>
+          </div>
+          <a id="asm_downloadMp4Link" href="#" download="dracin_final_9x16.mp4" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/20 transition">
+            ⬇ Download File .MP4
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
 
   <script>
-    // ==========================================
-    // 1. STATE & API MODAL (WITH MODEL MIGRATION)
-    // ==========================================
+    // =========================================================================
+    // 1. SHARED GLOBAL STATE, MODEL MIGRATION & TAB NAVIGATION
+    // =========================================================================
+    let activeTab = 'director';
     let currentDramaData = null;
+    let sceneStates = []; // [{ scene, videoEl, videoName, audioBuffer, audioLabel, durationSec }]
+    let customBgmBuffer = null;
+    let sharedAudioCtx = null;
+
+    // Preview & Recording State
+    let previewSceneIdx = 0;
+    let previewProgress = 0.45;
+    let isPreviewPlaying = false;
+    let previewAnimId = null;
+    let lastTickTime = 0;
+    let activeRecorder = null;
+    let recordingSceneIdx = -1;
 
     const DEPRECATED_MODELS = {
       'gemini-2.5-pro': 'gemini-3.1-pro-preview',
@@ -274,6 +556,98 @@
       doctor: "Arga, seorang pemuda yang dianggap bodoh dan diusir dari keluarga besarnya, diam-diam adalah murid tunggal Tabib Dewa. Ketika putri tunggal gubernur jatuh sakit kritis dan tak ada dokter yang sanggup menyembuhkan, hanya jarum perak Arga yang bisa menyelamatkannya."
     };
 
+    document.addEventListener('DOMContentLoaded', () => {
+      getActiveModel();
+      updateApiStatusUI();
+      checkWebCodecsSupport();
+      setupVideoDropZone();
+
+      document.getElementById('asm_rangeBgmVol').addEventListener('input', e => {
+        document.getElementById('asm_lblBgmVol').textContent = `${Math.round(parseFloat(e.target.value) * 100)}%`;
+      });
+
+      // Restore last generated project from localStorage if available
+      try {
+        const savedProj = localStorage.getItem('dracin_last_project');
+        if (savedProj) {
+          const parsed = JSON.parse(savedProj);
+          if (parsed?.scenes?.length) {
+            syncProjectAcrossStudio(parsed, 'Proyek Tersimpan (Auto-Restore)');
+          }
+        }
+      } catch (_) {}
+
+      renderPreviewFrame();
+    });
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const dirView = document.getElementById('view_director');
+      const asmView = document.getElementById('view_assembler');
+      const dirBtn = document.getElementById('tabBtn_director');
+      const asmBtn = document.getElementById('tabBtn_assembler');
+
+      if (tabName === 'director') {
+        if (isPreviewPlaying) togglePreviewPlayback();
+        dirView.classList.remove('hidden');
+        asmView.classList.add('hidden');
+        dirBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 bg-violet-600 text-white shadow-sm';
+        asmBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 text-zinc-400 hover:text-white';
+        if (currentDramaData) renderDirectorBlueprint(currentDramaData);
+      } else {
+        dirView.classList.add('hidden');
+        asmView.classList.remove('hidden');
+        asmBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 bg-violet-600 text-white shadow-sm';
+        dirBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 text-zinc-400 hover:text-white';
+        renderAssemblerTimelineUI();
+        renderPreviewFrame();
+      }
+    }
+
+    function syncProjectAcrossStudio(data, sourceLabel) {
+      currentDramaData = data;
+      try {
+        localStorage.setItem('dracin_last_project', JSON.stringify(data));
+      } catch (_) {}
+
+      // Update Navbar Badge
+      const navBadge = document.getElementById('navSceneBadge');
+      if (data?.scenes?.length) {
+        navBadge.textContent = `${data.scenes.length}`;
+        navBadge.classList.remove('hidden');
+      }
+
+      // Sync Director UI
+      renderDirectorBlueprint(data);
+
+      // Sync Assembler UI (preserving any already-loaded video files)
+      document.getElementById('asm_jsonFileName').textContent = sourceLabel || data.project_title || 'Proyek Aktif';
+      if (data.header_banner_text) {
+        document.getElementById('asm_inputBannerText').value = data.header_banner_text;
+      }
+
+      const oldStates = [...sceneStates];
+      sceneStates = (data.scenes || []).map((scene, idx) => {
+        const prev = oldStates[idx] || {};
+        return {
+          scene,
+          videoEl: prev.videoEl || null,
+          videoName: prev.videoName || '',
+          audioBuffer: prev.audioBuffer || null,
+          audioLabel: prev.audioLabel || 'Belum ada suara (Upload / Rekam)',
+          durationSec: prev.audioBuffer ? prev.durationSec : (Number(scene.duration_sec) || 6)
+        };
+      });
+
+      previewSceneIdx = 0;
+      previewProgress = 0.45;
+      renderAssemblerTimelineUI();
+      renderPreviewFrame();
+    }
+
+    // =========================================================================
+    // 2. API KEY & MODEL CONFIGURATION
+    // =========================================================================
     function getActiveModel() {
       let savedModel = localStorage.getItem('dracin_director_model') || 'gemini-2.5-flash';
       if (DEPRECATED_MODELS[savedModel]) {
@@ -281,15 +655,6 @@
         localStorage.setItem('dracin_director_model', savedModel);
       }
       return savedModel;
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      getActiveModel(); // Jalankan migrasi otomatis jika tersimpan model lama
-      updateApiStatusUI();
-    });
-
-    function applyPreset(key) {
-      document.getElementById('inputIdea').value = TROPE_PRESETS[key] || '';
     }
 
     function toggleApiModal() {
@@ -327,32 +692,36 @@
       }
     }
 
-    // ==========================================
-    // 2. GEMINI API — DIRECTOR & CHARACTER LOCK
-    // ==========================================
+    // =========================================================================
+    // 3. TAB 1: AI DRAMA DIRECTOR & CHARACTER LOCK
+    // =========================================================================
+    function applyPreset(key) {
+      document.getElementById('dir_inputIdea').value = TROPE_PRESETS[key] || '';
+    }
+
     async function generateDramaBlueprint() {
       const apiKey = localStorage.getItem('dracin_director_key');
       const model = getActiveModel();
-      const idea = document.getElementById('inputIdea').value.trim();
-      const visualStyle = document.getElementById('selectVisualStyle').value;
-      const sceneCount = parseInt(document.getElementById('selectSceneCount').value, 10);
-      const dialogueTone = document.getElementById('selectDialogueTone').value;
+      const idea = document.getElementById('dir_inputIdea').value.trim();
+      const visualStyle = document.getElementById('dir_selectVisualStyle').value;
+      const sceneCount = parseInt(document.getElementById('dir_selectSceneCount').value, 10);
+      const dialogueTone = document.getElementById('dir_selectDialogueTone').value;
 
-      const errorBox = document.getElementById('errorBox');
+      const errorBox = document.getElementById('dir_errorBox');
       errorBox.classList.add('hidden');
 
       if (!apiKey) {
         toggleApiModal();
-        showError('Masukkan Gemini API Key terlebih dahulu.');
+        showDirectorError('Masukkan Gemini API Key terlebih dahulu.');
         return;
       }
 
       if (!idea) {
-        showError('Tulis ide cerita terlebih dahulu atau pilih salah satu Template Trope Viral.');
+        showDirectorError('Tulis ide cerita terlebih dahulu atau pilih salah satu Template Trope Viral.');
         return;
       }
 
-      setLoading(true);
+      setDirectorLoading(true);
 
       const systemPrompt = `Anda adalah Sutradara Film Pendek Vertikal (Dracin / Short Drama 9:16) dan Prompt Engineer profesional untuk AI Video Generator (seperti Google Veo / Flow).
 
@@ -363,7 +732,7 @@ Tugas Anda mengubah ide cerita menjadi blueprint produksi lengkap dengan aturan 
    - Adegan tengah: ESCALATION & PLOT_TWIST
    - Adegan terakhir: CLIFFHANGER (gantung di puncak emosi agar penonton menunggu episode berikutnya)
 3. DIALOG INDONESIA: Tulis "dialogue_id" dalam Bahasa Indonesia yang emosional, tajam, dan natural (maksimal 15-22 kata per adegan agar pas diucapkan dalam 6 detik).
-4. PROMPT VIDEO 9:16 (BAHASA INGGRIS): Pada setiap "video_generation_prompt", Anda DILARANG hanya menulis nama tokoh (karena AI video tidak mengenal nama). Anda WAJIB menyalin deskripsi fisik & pakaian karakter dari "locked_visual_prompt" secara lengkap ke dalam setiap prompt adegan, ditambah aksi ekspresi wajah, lokasi latar, pergerakan kamera sinematik, pencahayaan, gaya visual "${visualStyle}", dan akhiri dengan "9:16 vertical aspect ratio".
+4. PROMPT VIDEO 9:16 (BAHASA INGGRIS): Pada setiap "video_generation_prompt", Anda DILARANG hanya menulis nama tokoh. Anda WAJIB menyalin deskripsi fisik & pakaian karakter dari "locked_visual_prompt" secara lengkap ke dalam setiap prompt adegan, ditambah aksi ekspresi wajah, lokasi latar, pergerakan kamera sinematik, pencahayaan, gaya visual "${visualStyle}", dan akhiri dengan "9:16 vertical aspect ratio".
 
 Kembalikan HANYA JSON valid dengan struktur berikut:
 {
@@ -425,35 +794,34 @@ Nuansa Dialog: ${dialogueTone}`;
         if (!rawText) throw new Error('Respons AI kosong.');
 
         const parsed = JSON.parse(rawText);
-        currentDramaData = parsed;
-        renderBlueprint(parsed);
+        // Reset previous video/audio buffers when generating a brand new story
+        sceneStates = [];
+        syncProjectAcrossStudio(parsed, `${parsed.project_title} (Dari Tab 1)`);
 
       } catch (err) {
         console.error(err);
-        showError(`Gagal menghasilkan blueprint (${model}): ${err.message}`);
+        showDirectorError(`Gagal menghasilkan blueprint (${model}): ${err.message}`);
       } finally {
-        setLoading(false);
+        setDirectorLoading(false);
       }
     }
 
-    // ==========================================
-    // 3. RENDER CHARACTER BIBLE & SCENES
-    // ==========================================
-    function renderBlueprint(data) {
-      document.getElementById('emptyState').classList.add('hidden');
-      document.getElementById('resultWorkspace').classList.remove('hidden');
+    function renderDirectorBlueprint(data) {
+      if (!data) return;
+      document.getElementById('dir_emptyState').classList.add('hidden');
+      document.getElementById('dir_resultWorkspace').classList.remove('hidden');
 
-      document.getElementById('resHookBanner').textContent = `BANNER: ${data.header_banner_text || 'DRAMA PENDEK 9:16'}`;
-      document.getElementById('resEpisodeTitle').textContent = data.project_title || 'Episode Baru';
+      document.getElementById('dir_resHookBanner').textContent = `BANNER: ${data.header_banner_text || 'DRAMA PENDEK 9:16'}`;
+      document.getElementById('dir_resEpisodeTitle').textContent = data.project_title || 'Episode Baru';
 
       const chars = data.character_bible || [];
       const scenes = data.scenes || [];
 
-      document.getElementById('charCountBadge').textContent = `${chars.length} Tokoh Terkunci`;
-      document.getElementById('sceneCountBadge').textContent = `${scenes.length} Adegan (~${scenes.length * 6} dtk)`;
+      document.getElementById('dir_charCountBadge').textContent = `${chars.length} Tokoh Terkunci`;
+      document.getElementById('dir_sceneCountBadge').textContent = `${scenes.length} Adegan (~${scenes.length * 6} dtk)`;
 
-      // Render Character Bible
-      const charGrid = document.getElementById('characterBibleGrid');
+      // Character Bible Cards
+      const charGrid = document.getElementById('dir_characterBibleGrid');
       charGrid.innerHTML = '';
 
       chars.forEach((c, idx) => {
@@ -472,7 +840,7 @@ Nuansa Dialog: ${dialogueTone}`;
               </span>
             </div>
             <label class="block text-[10px] font-mono text-zinc-500 mb-1">LOCKED VISUAL PROMPT (EN):</label>
-            <textarea rows="3" oninput="updateCharPrompt(${idx}, this.value)" class="w-full px-2.5 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-violet-500 leading-relaxed">${escapeHtml(c.locked_visual_prompt || '')}</textarea>
+            <textarea rows="3" oninput="updateDirectorCharPrompt(${idx}, this.value)" class="w-full px-2.5 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-violet-500 leading-relaxed">${escapeHtml(c.locked_visual_prompt || '')}</textarea>
           </div>
           <button onclick="copyString('${escapeAttr(portraitPrompt)}', this)" class="w-full py-1.5 px-3 rounded-lg bg-zinc-800/90 hover:bg-violet-600 text-[11px] font-medium text-zinc-200 hover:text-white transition">
             Copy Prompt Foto Referensi Tokoh
@@ -481,8 +849,8 @@ Nuansa Dialog: ${dialogueTone}`;
         charGrid.appendChild(card);
       });
 
-      // Render Scenes
-      const scenesContainer = document.getElementById('scenesContainer');
+      // Scenes Cards
+      const scenesContainer = document.getElementById('dir_scenesContainer');
       scenesContainer.innerHTML = '';
 
       scenes.forEach((s, idx) => {
@@ -502,22 +870,20 @@ Nuansa Dialog: ${dialogueTone}`;
             </div>
             <div class="flex items-center gap-2">
               <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(clipName)}</span>
-              <button onclick="previewVoice(${idx}, '${gender}')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/30 text-violet-300 text-[11px] font-medium transition">
+              <button onclick="previewDirectorVoice(${idx}, '${gender}')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/30 text-violet-300 text-[11px] font-medium transition">
                 ▶ Test Dialog
               </button>
             </div>
           </div>
 
-          <!-- Dialogue Box -->
           <div class="p-3 rounded-xl bg-bgInput/80 border border-zinc-800/80 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold text-fuchsia-300">🎙️ ${escapeHtml(s.speaker_name || s.speaker_id || 'Narator')}</span>
               <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(s.camera_motion || '')}</span>
             </div>
-            <textarea rows="2" oninput="updateSceneDialogue(${idx}, this.value)" class="w-full bg-transparent text-sm text-white focus:outline-none leading-relaxed resize-none">${escapeHtml(s.dialogue_id || '')}</textarea>
+            <textarea rows="2" oninput="updateSharedDialogue(${idx}, this.value)" class="w-full bg-transparent text-sm text-white focus:outline-none leading-relaxed resize-none">${escapeHtml(s.dialogue_id || '')}</textarea>
           </div>
 
-          <!-- Video Prompt Box -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <label class="text-[10px] font-mono uppercase tracking-wider text-violet-400">🎬 9:16 Video Generation Prompt (Google Flow / Veo)</label>
@@ -525,7 +891,7 @@ Nuansa Dialog: ${dialogueTone}`;
                 Copy Prompt
               </button>
             </div>
-            <textarea id="videoPrompt_${idx}" rows="3" oninput="updateScenePrompt(${idx}, this.value)" class="w-full px-3 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-violet-500 leading-relaxed">${escapeHtml(s.video_generation_prompt || '')}</textarea>
+            <textarea rows="3" oninput="updateDirectorScenePrompt(${idx}, this.value)" class="w-full px-3 py-2 rounded-xl bg-bgInput border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-violet-500 leading-relaxed">${escapeHtml(s.video_generation_prompt || '')}</textarea>
           </div>
         `;
         scenesContainer.appendChild(card);
@@ -540,28 +906,34 @@ Nuansa Dialog: ${dialogueTone}`;
       return 'bg-violet-500/15 text-violet-300 border-violet-500/30';
     }
 
-    // ==========================================
-    // 4. EDITORS, VOICE PREVIEW & EXPORT
-    // ==========================================
-    function updateCharPrompt(idx, val) {
+    function updateDirectorCharPrompt(idx, val) {
       if (currentDramaData?.character_bible?.[idx]) {
         currentDramaData.character_bible[idx].locked_visual_prompt = val;
+        localStorage.setItem('dracin_last_project', JSON.stringify(currentDramaData));
       }
     }
 
-    function updateSceneDialogue(idx, val) {
-      if (currentDramaData?.scenes?.[idx]) {
-        currentDramaData.scenes[idx].dialogue_id = val;
-      }
-    }
-
-    function updateScenePrompt(idx, val) {
+    function updateDirectorScenePrompt(idx, val) {
       if (currentDramaData?.scenes?.[idx]) {
         currentDramaData.scenes[idx].video_generation_prompt = val;
+        localStorage.setItem('dracin_last_project', JSON.stringify(currentDramaData));
       }
     }
 
-    function previewVoice(idx, gender) {
+    function updateSharedDialogue(idx, val) {
+      if (currentDramaData?.scenes?.[idx]) {
+        currentDramaData.scenes[idx].dialogue_id = val;
+        localStorage.setItem('dracin_last_project', JSON.stringify(currentDramaData));
+      }
+      if (sceneStates[idx]) {
+        sceneStates[idx].scene.dialogue_id = val;
+        if (activeTab === 'assembler' && idx === previewSceneIdx) {
+          renderPreviewFrame();
+        }
+      }
+    }
+
+    function previewDirectorVoice(idx, gender) {
       const text = currentDramaData?.scenes?.[idx]?.dialogue_id;
       if (!text) return;
       window.speechSynthesis.cancel();
@@ -588,8 +960,8 @@ Nuansa Dialog: ${dialogueTone}`;
       navigator.clipboard.writeText(all);
       const span = btnEl.querySelector('span');
       const orig = span.textContent;
-      span.textContent = 'Semua Tersalin!';
-      setTimeout(() => span.textContent = orig, 2000);
+      span.textContent = 'Tersalin!';
+      setTimeout(() => span.textContent = orig, 1800);
     }
 
     function copyString(str, btnEl) {
@@ -615,9 +987,9 @@ Nuansa Dialog: ${dialogueTone}`;
       URL.revokeObjectURL(url);
     }
 
-    function setLoading(loading) {
-      const btn = document.getElementById('btnGenerate');
-      const txt = document.getElementById('btnGenerateText');
+    function setDirectorLoading(loading) {
+      const btn = document.getElementById('dir_btnGenerate');
+      const txt = document.getElementById('dir_btnGenerateText');
       btn.disabled = loading;
       if (loading) {
         btn.classList.add('opacity-70', 'cursor-not-allowed');
@@ -628,10 +1000,943 @@ Nuansa Dialog: ${dialogueTone}`;
       }
     }
 
-    function showError(msg) {
-      const box = document.getElementById('errorBox');
+    function showDirectorError(msg) {
+      const box = document.getElementById('dir_errorBox');
       box.textContent = msg;
       box.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 4. TAB 2: AUTO-ASSEMBLER MP4 (CLIP MATCH, AUDIO MIX & WEBCODECS)
+    // =========================================================================
+    function getAudioContext() {
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 44100 });
+      }
+      return sharedAudioCtx;
+    }
+
+    function checkWebCodecsSupport() {
+      const badge = document.getElementById('webcodecsBadge');
+      if ('VideoEncoder' in window && 'AudioEncoder' in window && typeof Mp4Muxer !== 'undefined') {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> GPU WebCodecs Ready`;
+        badge.classList.replace('text-zinc-400', 'text-emerald-300');
+      } else {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Gunakan Chrome/Edge`;
+        badge.classList.replace('text-zinc-400', 'text-rose-300');
+      }
+    }
+
+    async function handleJsonUpload(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed.scenes) || parsed.scenes.length === 0) {
+          throw new Error('Format JSON tidak memiliki array "scenes".');
+        }
+        sceneStates = [];
+        syncProjectAcrossStudio(parsed, file.name);
+      } catch (err) {
+        alert('Gagal membaca drama_master.json: ' + err.message);
+      }
+    }
+
+    function loadDemoProject() {
+      const demo = {
+        project_title: "Tiga Tahun Menyamar, Ternyata Pemilik Grup Naga",
+        header_banner_text: "DIKIRA KURIR MISKIN, TERNYATA BOS BESAR!",
+        aspect_ratio: "9:16",
+        character_bible: [
+          {
+            char_id: "CHAR_01",
+            name: "Bima (CEO)",
+            role: "Protagonis",
+            gender: "MALE",
+            voice_preset: "id-ID-ArdiNeural",
+            locked_visual_prompt: "Handsome 26-year-old Indonesian man, sharp jawline, messy black hair, wearing a faded delivery driver jacket, cinematic lighting, 8k"
+          },
+          {
+            char_id: "CHAR_02",
+            name: "Clara (Tunangan)",
+            role: "Antagonis",
+            gender: "FEMALE",
+            voice_preset: "id-ID-GadisNeural",
+            locked_visual_prompt: "24-year-old Indonesian woman, arrogant expression, luxury red evening dress, diamond necklace, sleek updo hair, cinematic lighting, 8k"
+          }
+        ],
+        scenes: [
+          {
+            scene_number: 1,
+            beat_type: "HOOK",
+            duration_sec: 4,
+            speaker_id: "CHAR_02",
+            speaker_name: "Clara",
+            dialogue_id: "Beraninya kurir miskin sepertimu datang ke pesta ulang tahunku! Kita putus sekarang!",
+            camera_motion: "Slow dolly push-in",
+            video_generation_prompt: "Medium close-up shot in a luxury hotel ballroom, 9:16 vertical aspect ratio",
+            generated_clip_filename: "scene_01.mp4"
+          },
+          {
+            scene_number: 2,
+            beat_type: "PLOT_TWIST",
+            duration_sec: 4,
+            speaker_id: "CHAR_01",
+            speaker_name: "Bima",
+            dialogue_id: "Baguslah. Padahal pagi ini aku baru saja membeli seluruh saham perusahaan ayahmu.",
+            camera_motion: "Subtle zoom-in",
+            video_generation_prompt: "Close-up reaction shot holding a black VIP platinum card, 9:16 vertical aspect ratio",
+            generated_clip_filename: "scene_02.mp4"
+          },
+          {
+            scene_number: 3,
+            beat_type: "CLIFFHANGER",
+            duration_sec: 4,
+            speaker_id: "CHAR_02",
+            speaker_name: "Clara",
+            dialogue_id: "Apa?! Kartu hitam VIP itu... Tidak mungkin! Siapa kamu sebenarnya?!",
+            camera_motion: "Fast whip zoom",
+            video_generation_prompt: "Dramatic shocked facial expression in luxury ballroom, 9:16 vertical aspect ratio",
+            generated_clip_filename: "scene_03.mp4"
+          }
+        ]
+      };
+      sceneStates = [];
+      syncProjectAcrossStudio(demo, 'demo_dracin_ep1.json');
+    }
+
+    function setupVideoDropZone() {
+      const dz = document.getElementById('asm_videoDropZone');
+      ['dragenter', 'dragover'].forEach(evt => dz.addEventListener(evt, e => {
+        e.preventDefault();
+        dz.classList.add('border-violet-500', 'bg-violet-500/10');
+      }));
+      ['dragleave', 'drop'].forEach(evt => dz.addEventListener(evt, e => {
+        e.preventDefault();
+        dz.classList.remove('border-violet-500', 'bg-violet-500/10');
+      }));
+      dz.addEventListener('drop', e => {
+        if (e.dataTransfer.files?.length) handleBatchVideos(e.dataTransfer.files);
+      });
+    }
+
+    async function handleBatchVideos(fileList) {
+      const files = Array.from(fileList).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      if (files.length === 0) return;
+
+      if (!currentDramaData || !sceneStates.length) {
+        const autoScenes = files.map((f, i) => ({
+          scene_number: i + 1,
+          beat_type: i === 0 ? 'HOOK' : (i === files.length - 1 ? 'CLIFFHANGER' : 'CONFLICT'),
+          duration_sec: 5,
+          speaker_name: `Tokoh ${i + 1}`,
+          dialogue_id: `Tulis dialog subtitle untuk adegan ${i + 1} di sini...`,
+          generated_clip_filename: f.name
+        }));
+        syncProjectAcrossStudio({
+          project_title: 'Proyek Video Kustom',
+          header_banner_text: document.getElementById('asm_inputBannerText').value,
+          character_bible: [],
+          scenes: autoScenes
+        }, 'Batch Video Kustom');
+      }
+
+      document.getElementById('asm_videoBatchStatus').textContent = `${files.length} file video dimuat`;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const lowerName = file.name.toLowerCase();
+
+        let targetIdx = sceneStates.findIndex(st =>
+          (st.scene.generated_clip_filename || '').toLowerCase() === lowerName
+        );
+
+        if (targetIdx === -1) {
+          const numMatch = lowerName.match(/(\d+)/);
+          if (numMatch) {
+            const parsedNum = parseInt(numMatch[1], 10);
+            targetIdx = sceneStates.findIndex(st => Number(st.scene.scene_number) === parsedNum);
+          }
+        }
+
+        if (targetIdx === -1 && i < sceneStates.length) {
+          targetIdx = i;
+        }
+
+        if (targetIdx !== -1 && targetIdx < sceneStates.length) {
+          await attachVideoToScene(targetIdx, file);
+        }
+      }
+
+      renderAssemblerTimelineUI();
+      renderPreviewFrame();
+    }
+
+    async function attachVideoToScene(idx, file) {
+      if (!file || !sceneStates[idx]) return;
+      const url = URL.createObjectURL(file);
+      const vid = document.createElement('video');
+      vid.src = url;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+
+      await new Promise((resolve) => {
+        vid.onloadedmetadata = () => resolve();
+        vid.onerror = () => resolve();
+      });
+
+      sceneStates[idx].videoEl = vid;
+      sceneStates[idx].videoName = file.name;
+      if (vid.duration && isFinite(vid.duration) && vid.duration > 0.5) {
+        if (!sceneStates[idx].audioBuffer) {
+          sceneStates[idx].durationSec = Math.min(Math.round(vid.duration * 10) / 10, 15);
+        }
+      }
+      renderAssemblerTimelineUI();
+      if (idx === previewSceneIdx) renderPreviewFrame();
+    }
+
+    async function attachAudioToScene(idx, file) {
+      if (!file || !sceneStates[idx]) return;
+      try {
+        const ctx = getAudioContext();
+        const arrayBuf = await file.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        sceneStates[idx].audioBuffer = decoded;
+        sceneStates[idx].audioLabel = `${file.name} (${decoded.duration.toFixed(1)}s)`;
+        sceneStates[idx].durationSec = Math.max(sceneStates[idx].durationSec, Math.ceil((decoded.duration + 0.35) * 10) / 10);
+        renderAssemblerTimelineUI();
+      } catch (err) {
+        alert('Format audio tidak didukung browser: ' + err.message);
+      }
+    }
+
+    async function toggleMicRecord(idx) {
+      if (activeRecorder && recordingSceneIdx === idx) {
+        activeRecorder.stop();
+        return;
+      }
+      if (activeRecorder) {
+        activeRecorder.stop();
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const recorder = new MediaRecorder(stream);
+        activeRecorder = recorder;
+        recordingSceneIdx = idx;
+        renderAssemblerTimelineUI();
+
+        recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          activeRecorder = null;
+          recordingSceneIdx = -1;
+
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          const ctx = getAudioContext();
+          const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+          sceneStates[idx].audioBuffer = decoded;
+          sceneStates[idx].audioLabel = `Rekaman Mic (${decoded.duration.toFixed(1)}s)`;
+          sceneStates[idx].durationSec = Math.max(sceneStates[idx].durationSec, Math.ceil((decoded.duration + 0.35) * 10) / 10);
+          renderAssemblerTimelineUI();
+        };
+
+        recorder.start();
+      } catch (err) {
+        alert('Izin mikrofon ditolak atau tidak tersedia: ' + err.message);
+      }
+    }
+
+    function previewSceneAudio(idx) {
+      const st = sceneStates[idx];
+      if (!st) return;
+      if (st.audioBuffer) {
+        const ctx = getAudioContext();
+        if (ctx.state === 'suspended') ctx.resume();
+        const src = ctx.createBufferSource();
+        src.buffer = st.audioBuffer;
+        src.connect(ctx.destination);
+        src.start();
+      } else if (st.scene.dialogue_id) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(st.scene.dialogue_id);
+        utter.lang = 'id-ID';
+        utter.rate = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    async function fetchAllTtsFromProxy() {
+      const endpoint = document.getElementById('asm_inputTtsEndpoint').value.trim();
+      if (!endpoint) {
+        alert('Masukkan URL server Edge-TTS Proxy terlebih dahulu.');
+        return;
+      }
+      if (!sceneStates.length) return;
+
+      const ctx = getAudioContext();
+      for (let i = 0; i < sceneStates.length; i++) {
+        const st = sceneStates[i];
+        const charInfo = (currentDramaData?.character_bible || []).find(c => c.char_id === st.scene.speaker_id);
+        const voice = charInfo?.voice_preset || 'id-ID-GadisNeural';
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: st.scene.dialogue_id, voice })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const buf = await res.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(buf);
+          st.audioBuffer = decoded;
+          st.audioLabel = `TTS (${voice.split('-').pop()} • ${decoded.duration.toFixed(1)}s)`;
+          st.durationSec = Math.max(st.durationSec, Math.ceil((decoded.duration + 0.35) * 10) / 10);
+        } catch (err) {
+          alert(`Gagal mengambil TTS adegan #${i + 1}: ${err.message}`);
+          break;
+        }
+      }
+      renderAssemblerTimelineUI();
+    }
+
+    function handleBgmModeChange() {
+      const mode = document.getElementById('asm_selectBgmMode').value;
+      document.getElementById('asm_customBgmBox').classList.toggle('hidden', mode !== 'custom');
+    }
+
+    async function handleCustomBgmUpload(file) {
+      if (!file) return;
+      try {
+        const ctx = getAudioContext();
+        const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
+        customBgmBuffer = decoded;
+        document.getElementById('asm_bgmFileName').textContent = `${file.name} (${decoded.duration.toFixed(1)}s)`;
+      } catch (err) {
+        alert('Gagal membaca file BGM: ' + err.message);
+      }
+    }
+
+    function renderAssemblerTimelineUI() {
+      if (!sceneStates.length) {
+        document.getElementById('asm_emptyTimeline').classList.remove('hidden');
+        document.getElementById('asm_sceneTimelineList').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('asm_emptyTimeline').classList.add('hidden');
+      const container = document.getElementById('asm_sceneTimelineList');
+      container.classList.remove('hidden');
+      container.innerHTML = '';
+
+      const totalSec = sceneStates.reduce((acc, s) => acc + s.durationSec, 0);
+      document.getElementById('asm_totalTimelineDuration').textContent = `${sceneStates.length} Adegan • ${totalSec.toFixed(1)}s`;
+
+      sceneStates.forEach((st, idx) => {
+        const isSelected = idx === previewSceneIdx;
+        const isRecording = recordingSceneIdx === idx;
+        const card = document.createElement('div');
+        card.className = `rounded-2xl bg-bgCard border ${isSelected ? 'border-violet-500 shadow-lg shadow-violet-500/10' : 'border-zinc-800/90'} p-3.5 space-y-2.5 transition`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="selectPreviewScene(${idx})" class="flex items-center gap-2 text-left">
+              <span class="text-xs font-mono font-bold text-violet-400">#${String(st.scene.scene_number || idx + 1).padStart(2, '0')}</span>
+              <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300">${escapeHtml(st.scene.beat_type || 'SCENE')}</span>
+              <span class="text-xs font-semibold text-white truncate max-w-[120px]">${escapeHtml(st.scene.speaker_name || 'Tokoh')}</span>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono text-zinc-400">Durasi:</span>
+              <input type="number" step="0.5" min="1" max="30" value="${st.durationSec}" onchange="updateSceneDuration(${idx}, this.value)" class="w-14 px-1.5 py-0.5 rounded bg-bgInput border border-zinc-800 text-[11px] font-mono text-white text-center" />
+              <span class="text-[10px] font-mono text-zinc-500">s</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-bgInput border border-zinc-800/80 text-[11px]">
+            <div class="flex items-center gap-1.5 truncate">
+              <span class="w-2 h-2 rounded-full ${st.videoEl ? 'bg-emerald-400' : 'bg-amber-400'} shrink-0"></span>
+              <span class="font-mono truncate ${st.videoEl ? 'text-emerald-300' : 'text-zinc-400'}">
+                ${st.videoEl ? escapeHtml(st.videoName) : `Fallback Visual (${escapeHtml(st.scene.generated_clip_filename || 'Belum ada MP4')})`}
+              </span>
+            </div>
+            <label class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-violet-600 text-zinc-200 hover:text-white cursor-pointer shrink-0 transition">
+              Pilih MP4
+              <input type="file" accept="video/*" class="hidden" onchange="attachVideoToScene(${idx}, this.files[0])" />
+            </label>
+          </div>
+
+          <textarea rows="2" oninput="updateSharedDialogue(${idx}, this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-bgInput border border-zinc-800 text-xs text-white focus:outline-none focus:border-violet-500 leading-relaxed resize-none">${escapeHtml(st.scene.dialogue_id || '')}</textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5 text-[11px]">
+            <span class="font-mono text-[10px] truncate max-w-[165px] ${st.audioBuffer ? 'text-violet-300' : 'text-zinc-500'}">
+              🎙️ ${escapeHtml(st.audioLabel)}
+            </span>
+            <div class="flex items-center gap-1">
+              <button onclick="previewSceneAudio(${idx})" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition" title="Dengar Dialog">▶</button>
+              <button onclick="toggleMicRecord(${idx})" class="px-2 py-1 rounded-lg ${isRecording ? 'bg-rose-600 text-white animate-pulse' : 'bg-zinc-800 hover:bg-rose-600/80 text-zinc-200'} transition">
+                ${isRecording ? '⏹ Stop' : '● Rekam'}
+              </button>
+              <label class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-violet-600 text-zinc-200 hover:text-white cursor-pointer transition">
+                + MP3/WAV
+                <input type="file" accept="audio/*" class="hidden" onchange="attachAudioToScene(${idx}, this.files[0])" />
+              </label>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateSceneDuration(idx, val) {
+      const num = parseFloat(val);
+      if (num >= 1 && sceneStates[idx]) {
+        sceneStates[idx].durationSec = num;
+        renderAssemblerTimelineUI();
+      }
+    }
+
+    // =========================================================================
+    // 5. 9:16 CANVAS COMPOSITOR & PREVIEW
+    // =========================================================================
+    function selectPreviewScene(idx) {
+      previewSceneIdx = idx;
+      previewProgress = 0.45;
+      document.getElementById('asm_previewScrubber').value = 45;
+      renderAssemblerTimelineUI();
+      renderPreviewFrame();
+    }
+
+    function nextPreviewScene() {
+      if (!sceneStates.length) return;
+      previewSceneIdx = (previewSceneIdx + 1) % sceneStates.length;
+      previewProgress = 0.25;
+      document.getElementById('asm_previewScrubber').value = 25;
+      renderAssemblerTimelineUI();
+      renderPreviewFrame();
+    }
+
+    function handleScrub(val) {
+      previewProgress = parseInt(val, 10) / 100;
+      renderPreviewFrame();
+    }
+
+    function togglePreviewPlayback() {
+      if (!sceneStates.length) return;
+      isPreviewPlaying = !isPreviewPlaying;
+      document.getElementById('asm_playIcon').textContent = isPreviewPlaying ? '⏸' : '▶';
+      document.getElementById('asm_playLabel').textContent = isPreviewPlaying ? 'Pause' : 'Play Preview';
+
+      if (isPreviewPlaying) {
+        lastTickTime = performance.now();
+        requestAnimationFrame(previewLoop);
+      } else if (previewAnimId) {
+        cancelAnimationFrame(previewAnimId);
+      }
+    }
+
+    async function previewLoop(now) {
+      if (!isPreviewPlaying || !sceneStates.length) return;
+      const dt = (now - lastTickTime) / 1000;
+      lastTickTime = now;
+
+      const currentSt = sceneStates[previewSceneIdx];
+      previewProgress += dt / (currentSt.durationSec || 5);
+
+      if (previewProgress >= 1) {
+        previewProgress = 0;
+        previewSceneIdx = (previewSceneIdx + 1) % sceneStates.length;
+        renderAssemblerTimelineUI();
+      }
+
+      document.getElementById('asm_previewScrubber').value = Math.round(previewProgress * 100);
+      await seekAndDrawScene(document.getElementById('asm_previewCanvas'), previewSceneIdx, previewProgress);
+
+      if (isPreviewPlaying) {
+        previewAnimId = requestAnimationFrame(previewLoop);
+      }
+    }
+
+    async function renderPreviewFrame() {
+      const canvas = document.getElementById('asm_previewCanvas');
+      if (!canvas) return;
+      if (!sceneStates.length) {
+        const ctx = canvas.getContext('2d');
+        drawSceneComposition(ctx, canvas.width, canvas.height, null, 0, 0.5, {
+          bannerText: document.getElementById('asm_inputBannerText').value,
+          bannerStyle: document.getElementById('asm_selectBannerStyle').value,
+          subStyle: document.getElementById('asm_selectSubStyle').value,
+          zoomMode: document.getElementById('asm_selectZoomEffect').value
+        });
+        return;
+      }
+      document.getElementById('asm_previewSceneLabel').textContent = `Scene #${String(previewSceneIdx + 1).padStart(2, '0')}`;
+      await seekAndDrawScene(canvas, previewSceneIdx, previewProgress);
+    }
+
+    async function seekAndDrawScene(canvas, sceneIdx, progress) {
+      const st = sceneStates[sceneIdx];
+      const ctx = canvas.getContext('2d');
+      const config = {
+        bannerText: document.getElementById('asm_inputBannerText').value.trim(),
+        bannerStyle: document.getElementById('asm_selectBannerStyle').value,
+        subStyle: document.getElementById('asm_selectSubStyle').value,
+        zoomMode: document.getElementById('asm_selectZoomEffect').value
+      };
+
+      if (st?.videoEl && st.videoEl.readyState >= 2) {
+        const vidDur = st.videoEl.duration || 5;
+        const targetTime = Math.min((progress * st.durationSec) % vidDur, Math.max(0, vidDur - 0.04));
+        if (Math.abs(st.videoEl.currentTime - targetTime) > 0.015) {
+          await new Promise(resolve => {
+            const timer = setTimeout(resolve, 120);
+            st.videoEl.onseeked = () => {
+              clearTimeout(timer);
+              resolve();
+            };
+            st.videoEl.currentTime = targetTime;
+          });
+        }
+      }
+
+      drawSceneComposition(ctx, canvas.width, canvas.height, st, sceneIdx, progress, config);
+    }
+
+    function drawSceneComposition(ctx, W, H, st, sceneIdx, progress, config) {
+      ctx.clearRect(0, 0, W, H);
+      const zoom = config.zoomMode === 'ken_burns' ? (1.0 + progress * 0.06) : 1.0;
+
+      if (st?.videoEl && st.videoEl.readyState >= 2 && st.videoEl.videoWidth > 0) {
+        const vw = st.videoEl.videoWidth;
+        const vh = st.videoEl.videoHeight;
+        const scale = Math.max(W / vw, H / vh) * zoom;
+        const dw = vw * scale;
+        const dh = vh * scale;
+        const dx = (W - dw) / 2;
+        const dy = (H - dh) / 2;
+        ctx.drawImage(st.videoEl, dx, dy, dw, dh);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        const palettes = [
+          ['#1e1035', '#09090b', '#2e1065'],
+          ['#27102a', '#09090b', '#3b0764'],
+          ['#17153b', '#09090b', '#1e1b4b']
+        ];
+        const pal = palettes[sceneIdx % palettes.length];
+        grad.addColorStop(0, pal[0]);
+        grad.addColorStop(0.5, pal[1]);
+        grad.addColorStop(1, pal[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const spotX = W * (0.35 + 0.3 * Math.sin(progress * Math.PI + sceneIdx));
+        const spotY = H * 0.42;
+        const rad = ctx.createRadialGradient(spotX, spotY, 20, spotX, spotY, W * 0.65);
+        rad.addColorStop(0, 'rgba(139, 92, 246, 0.25)');
+        rad.addColorStop(1, 'rgba(9, 9, 11, 0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.font = `600 ${Math.round(W * 0.028)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`SCENE #${String(sceneIdx + 1).padStart(2, '0')} • ${st?.scene?.beat_type || 'PREVIEW'}`, W / 2, H * 0.48);
+      }
+
+      const topVig = ctx.createLinearGradient(0, 0, 0, H * 0.25);
+      topVig.addColorStop(0, 'rgba(0,0,0,0.78)');
+      topVig.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = topVig;
+      ctx.fillRect(0, 0, W, H * 0.25);
+
+      const botVig = ctx.createLinearGradient(0, H * 0.55, 0, H);
+      botVig.addColorStop(0, 'rgba(0,0,0,0)');
+      botVig.addColorStop(1, 'rgba(0,0,0,0.88)');
+      ctx.fillStyle = botVig;
+      ctx.fillRect(0, H * 0.55, W, H * 0.45);
+
+      if (config.bannerText && config.bannerStyle !== 'none') {
+        drawTopBanner(ctx, W, H, config.bannerText, config.bannerStyle);
+      }
+
+      const dialogue = st?.scene?.dialogue_id || 'Contoh teks dialog dramatis muncul di area aman layar.';
+      const speaker = st?.scene?.speaker_name || '';
+      drawDynamicSubtitles(ctx, W, H, dialogue, speaker, progress, config.subStyle);
+    }
+
+    function drawTopBanner(ctx, W, H, text, style) {
+      const fontSize = Math.round(W * 0.042);
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const maxWidth = W * 0.84;
+      const lines = wrapTextLines(ctx, text.toUpperCase(), maxWidth).slice(0, 2);
+      const lineHeight = fontSize * 1.28;
+      const boxPadX = W * 0.045;
+      const boxPadY = H * 0.014;
+      const boxW = Math.min(W * 0.9, Math.max(...lines.map(l => ctx.measureText(l).width)) + boxPadX * 2);
+      const boxH = lines.length * lineHeight + boxPadY * 2;
+      const startY = H * 0.085;
+
+      if (style === 'yellow_viral') {
+        ctx.fillStyle = '#facc15';
+        roundRect(ctx, (W - boxW) / 2, startY, boxW, boxH, W * 0.022);
+        ctx.fill();
+        ctx.fillStyle = '#09090b';
+      } else if (style === 'violet_glow') {
+        ctx.fillStyle = 'rgba(109, 40, 217, 0.92)';
+        roundRect(ctx, (W - boxW) / 2, startY, boxW, boxH, W * 0.022);
+        ctx.fill();
+        ctx.strokeStyle = '#c4b5fd';
+        ctx.lineWidth = Math.max(2, W * 0.004);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+      } else {
+        ctx.fillStyle = 'rgba(24, 24, 27, 0.85)';
+        roundRect(ctx, (W - boxW) / 2, startY, boxW, boxH, W * 0.022);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+      }
+
+      lines.forEach((line, idx) => {
+        const ly = startY + boxPadY + lineHeight * (idx + 0.5);
+        ctx.fillText(line, W / 2, ly);
+      });
+    }
+
+    function drawDynamicSubtitles(ctx, W, H, dialogue, speaker, progress, style) {
+      const words = dialogue.trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return;
+
+      const activeWordIndex = Math.min(words.length - 1, Math.floor(progress * words.length));
+      const fontSize = Math.round(W * 0.048);
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textBaseline = 'middle';
+
+      const maxLineW = W * 0.84;
+      const lines = [];
+      let currentLine = [];
+      let currentW = 0;
+      const spaceW = ctx.measureText(' ').width;
+
+      words.forEach((word, wIdx) => {
+        const ww = ctx.measureText(word).width;
+        if (currentLine.length > 0 && currentW + spaceW + ww > maxLineW) {
+          lines.push(currentLine);
+          currentLine = [{ word, wIdx, width: ww }];
+          currentW = ww;
+        } else {
+          currentLine.push({ word, wIdx, width: ww });
+          currentW += (currentLine.length > 1 ? spaceW : 0) + ww;
+        }
+      });
+      if (currentLine.length > 0) lines.push(currentLine);
+
+      let activeLineIdx = lines.findIndex(line => line.some(item => item.wIdx === activeWordIndex));
+      if (activeLineIdx === -1) activeLineIdx = 0;
+      const startLine = Math.max(0, Math.min(activeLineIdx, lines.length - 2));
+      const visibleLines = lines.slice(startLine, startLine + 2);
+
+      const baseY = H * 0.74;
+      const lineHeight = fontSize * 1.35;
+
+      if (speaker) {
+        const spFont = Math.round(W * 0.028);
+        ctx.font = `700 ${spFont}px "Plus Jakarta Sans", sans-serif`;
+        const spW = ctx.measureText(speaker.toUpperCase()).width + W * 0.05;
+        const spH = spFont * 1.7;
+        ctx.fillStyle = 'rgba(139, 92, 246, 0.88)';
+        roundRect(ctx, (W - spW) / 2, baseY - spH - H * 0.018, spW, spH, spH / 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(speaker.toUpperCase(), W / 2, baseY - spH / 2 - H * 0.018);
+      }
+
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'left';
+
+      visibleLines.forEach((lineItems, lIdx) => {
+        const totalLineW = lineItems.reduce((acc, it, i) => acc + it.width + (i > 0 ? spaceW : 0), 0);
+        const y = baseY + lIdx * lineHeight;
+
+        if (style === 'dark_pill') {
+          const padX = W * 0.03;
+          const padY = fontSize * 0.25;
+          ctx.fillStyle = 'rgba(9, 9, 11, 0.82)';
+          roundRect(ctx, (W - totalLineW) / 2 - padX, y - fontSize / 2 - padY, totalLineW + padX * 2, fontSize + padY * 2, 12);
+          ctx.fill();
+        }
+
+        let cursorX = (W - totalLineW) / 2;
+        lineItems.forEach((item) => {
+          const isCurrent = item.wIdx === activeWordIndex;
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = Math.max(5, Math.round(W * 0.012));
+          ctx.strokeStyle = '#09090b';
+          ctx.strokeText(item.word, cursorX, y);
+
+          ctx.fillStyle = (style === 'tiktok_pop' && isCurrent) ? '#facc15' : '#ffffff';
+          ctx.fillText(item.word, cursorX, y);
+          cursorX += item.width + spaceW;
+        });
+      });
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // 6. FULL MP4 RENDERER (WEBCODECS + MP4-MUXER)
+    // =========================================================================
+    async function renderFullMp4() {
+      if (!sceneStates.length) {
+        alert('Buat proyek di Tab 1 atau klik "Demo 3 Adegan" terlebih dahulu.');
+        return;
+      }
+
+      if (!('VideoEncoder' in window) || !('AudioEncoder' in window)) {
+        alert('Browser Anda tidak mendukung WebCodecs API. Gunakan Google Chrome atau Microsoft Edge terbaru.');
+        return;
+      }
+
+      if (isPreviewPlaying) togglePreviewPlayback();
+
+      const btn = document.getElementById('asm_btnRenderMp4');
+      const progBox = document.getElementById('asm_renderProgressBox');
+      const progBar = document.getElementById('asm_renderProgressBar');
+      const statusTxt = document.getElementById('asm_renderStatusText');
+      const pctTxt = document.getElementById('asm_renderPercentText');
+      const errBox = document.getElementById('asm_renderErrorBox');
+      const dlBox = document.getElementById('asm_downloadResultBox');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      progBox.classList.remove('hidden');
+      errBox.classList.add('hidden');
+      dlBox.classList.add('hidden');
+
+      try {
+        const [W, H] = document.getElementById('asm_selectResolution').value.split('x').map(Number);
+        const fps = 30;
+        const sampleRate = 44100;
+        const totalDurationSec = sceneStates.reduce((acc, s) => acc + s.durationSec, 0);
+
+        statusTxt.textContent = 'Mencampur trek audio & BGM...';
+        pctTxt.textContent = '5%';
+        progBar.style.width = '5%';
+
+        const masterAudioBuffer = await buildMasterAudioBuffer(totalDurationSec, sampleRate);
+
+        const { Muxer, ArrayBufferTarget } = Mp4Muxer;
+        const muxer = new Muxer({
+          target: new ArrayBufferTarget(),
+          video: { codec: 'avc', width: W, height: H },
+          audio: { codec: 'aac', numberOfChannels: 2, sampleRate },
+          fastStart: 'in-memory'
+        });
+
+        const videoCodec = W >= 1080 ? 'avc1.64002a' : 'avc1.4d001f';
+        const videoEncoder = new VideoEncoder({
+          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+          error: e => { throw e; }
+        });
+
+        videoEncoder.configure({
+          codec: videoCodec,
+          width: W,
+          height: H,
+          bitrate: W >= 1080 ? 5_000_000 : 2_800_000,
+          framerate: fps
+        });
+
+        const audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: e => { throw e; }
+        });
+
+        audioEncoder.configure({
+          codec: 'mp4a.40.2',
+          numberOfChannels: 2,
+          sampleRate,
+          bitrate: 128_000
+        });
+
+        statusTxt.textContent = 'Mengompresi audio AAC...';
+        const leftCh = masterAudioBuffer.getChannelData(0);
+        const rightCh = masterAudioBuffer.getChannelData(1);
+        const totalSamples = masterAudioBuffer.length;
+        const chunkSize = 1024;
+
+        for (let offset = 0; offset < totalSamples; offset += chunkSize) {
+          const len = Math.min(chunkSize, totalSamples - offset);
+          const planar = new Float32Array(len * 2);
+          planar.set(leftCh.subarray(offset, offset + len), 0);
+          planar.set(rightCh.subarray(offset, offset + len), len);
+
+          const timestampUs = Math.round((offset / sampleRate) * 1_000_000);
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate,
+            numberOfFrames: len,
+            numberOfChannels: 2,
+            timestamp: timestampUs,
+            data: planar
+          });
+          audioEncoder.encode(audioData);
+          audioData.close();
+        }
+        await audioEncoder.flush();
+
+        const renderCanvas = document.createElement('canvas');
+        renderCanvas.width = W;
+        renderCanvas.height = H;
+
+        const totalFrames = Math.ceil(totalDurationSec * fps);
+        let globalFrameIdx = 0;
+
+        for (let sIdx = 0; sIdx < sceneStates.length; sIdx++) {
+          const st = sceneStates[sIdx];
+          const sceneFrames = Math.round(st.durationSec * fps);
+
+          for (let f = 0; f < sceneFrames; f++) {
+            const progress = f / Math.max(1, sceneFrames);
+            await seekAndDrawScene(renderCanvas, sIdx, progress);
+
+            const timestampUs = Math.round((globalFrameIdx / fps) * 1_000_000);
+            const durationUs = Math.round(1_000_000 / fps);
+            const frame = new VideoFrame(renderCanvas, { timestamp: timestampUs, duration: durationUs });
+
+            while (videoEncoder.encodeQueueSize > 8) {
+              await new Promise(r => setTimeout(r, 10));
+            }
+
+            videoEncoder.encode(frame, { keyFrame: globalFrameIdx % (fps * 2) === 0 });
+            frame.close();
+
+            globalFrameIdx++;
+            if (globalFrameIdx % 5 === 0 || globalFrameIdx === totalFrames) {
+              const pct = Math.min(98, Math.round(10 + (globalFrameIdx / totalFrames) * 88));
+              statusTxt.textContent = `Merender Scene #${sIdx + 1}/${sceneStates.length} (${globalFrameIdx}/${totalFrames} frame)`;
+              pctTxt.textContent = `${pct}%`;
+              progBar.style.width = `${pct}%`;
+              await new Promise(r => setTimeout(r, 0));
+            }
+          }
+        }
+
+        statusTxt.textContent = 'Membungkus file MP4...';
+        await videoEncoder.flush();
+        muxer.finalize();
+
+        const { buffer } = muxer.target;
+        const mp4Blob = new Blob([buffer], { type: 'video/mp4' });
+        const mp4Url = URL.createObjectURL(mp4Blob);
+
+        const dlLink = document.getElementById('asm_downloadMp4Link');
+        const safeTitle = (currentDramaData?.project_title || 'dracin_9x16').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        dlLink.href = mp4Url;
+        dlLink.download = `${safeTitle}.mp4`;
+
+        document.getElementById('asm_finalFileSize').textContent = `${(mp4Blob.size / (1024 * 1024)).toFixed(2)} MB`;
+        progBar.style.width = '100%';
+        pctTxt.textContent = '100%';
+        statusTxt.textContent = 'Selesai!';
+        dlBox.classList.remove('hidden');
+
+      } catch (err) {
+        console.error(err);
+        errBox.textContent = `Error Render MP4: ${err.message}`;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    async function buildMasterAudioBuffer(totalDurationSec, sampleRate) {
+      const lengthSamples = Math.ceil(totalDurationSec * sampleRate);
+      const offlineCtx = new OfflineAudioContext(2, lengthSamples, sampleRate);
+
+      const bgmMode = document.getElementById('asm_selectBgmMode').value;
+      const bgmVol = parseFloat(document.getElementById('asm_rangeBgmVol').value) || 0.16;
+
+      if (bgmMode === 'custom' && customBgmBuffer && bgmVol > 0) {
+        const bgmGain = offlineCtx.createGain();
+        bgmGain.gain.value = bgmVol;
+        bgmGain.connect(offlineCtx.destination);
+
+        const bgmSrc = offlineCtx.createBufferSource();
+        bgmSrc.buffer = customBgmBuffer;
+        bgmSrc.loop = true;
+        bgmSrc.connect(bgmGain);
+        bgmSrc.start(0);
+      } else if (bgmMode === 'synth' && bgmVol > 0) {
+        const padGain = offlineCtx.createGain();
+        padGain.gain.setValueAtTime(0.001, 0);
+        padGain.gain.linearRampToValueAtTime(bgmVol * 0.45, 1.2);
+        padGain.gain.setValueAtTime(bgmVol * 0.45, Math.max(1.2, totalDurationSec - 1.5));
+        padGain.gain.linearRampToValueAtTime(0.0001, totalDurationSec);
+
+        const filter = offlineCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 340;
+        filter.connect(padGain);
+        padGain.connect(offlineCtx.destination);
+
+        [73.42, 110.0, 174.61].forEach(freq => {
+          const osc = offlineCtx.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.value = freq;
+          osc.connect(filter);
+          osc.start(0);
+          osc.stop(totalDurationSec);
+        });
+      }
+
+      let cursorSec = 0;
+      for (const st of sceneStates) {
+        if (st.audioBuffer) {
+          const voiceGain = offlineCtx.createGain();
+          voiceGain.gain.value = 1.0;
+          voiceGain.connect(offlineCtx.destination);
+
+          const src = offlineCtx.createBufferSource();
+          src.buffer = st.audioBuffer;
+          src.connect(voiceGain);
+          src.start(cursorSec);
+        }
+        cursorSec += st.durationSec;
+      }
+
+      return await offlineCtx.startRendering();
     }
 
     function escapeHtml(str) {
