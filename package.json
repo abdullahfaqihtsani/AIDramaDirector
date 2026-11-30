@@ -1,0 +1,7 @@
+{
+  "name": "dracin-studio-tts-proxy",
+  "version": "1.0.0",
+  "dependencies": {
+    "msedge-tts": "^2.0.4"
+  }
+}
